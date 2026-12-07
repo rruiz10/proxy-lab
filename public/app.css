@@ -1,0 +1,97 @@
+:root {
+  --bg: #0f1115;
+  --chrome: #171a21;
+  --tab: #1f232c;
+  --tab-active: #2a2f3a;
+  --border: #2c313c;
+  --text: #e6e8ee;
+  --muted: #8b93a7;
+  --accent: #7c9cff;
+  --ok: #4ade80;
+  --bad: #f87171;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+body { display: flex; flex-direction: column; overflow: hidden; }
+button { font: inherit; color: inherit; }
+
+.chrome { background: var(--chrome); border-bottom: 1px solid var(--border); position: relative; }
+.tabstrip { display: flex; align-items: flex-end; gap: 4px; padding: 6px 8px 0; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.tab {
+  display: flex; align-items: center; gap: 8px; width: 200px; min-width: 90px; flex-shrink: 1;
+  padding: 7px 8px 7px 12px; background: var(--tab); border-radius: 8px 8px 0 0;
+  cursor: pointer; user-select: none; font-size: 13px; color: var(--muted);
+}
+.tab:hover { background: #262a34; }
+.tab.active { background: var(--tab-active); color: var(--text); }
+.tab-icon { width: 16px; height: 16px; flex-shrink: 0; border-radius: 3px; }
+.tab-icon:not([src]), .tab-icon[src=""] { visibility: hidden; }
+.tab-title { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tab-close {
+  border: 0; background: none; width: 20px; height: 20px; border-radius: 4px;
+  line-height: 1; font-size: 16px; color: var(--muted); cursor: pointer; flex-shrink: 0;
+}
+.tab-close:hover { background: #3a404d; color: var(--text); }
+
+.icon-btn {
+  border: 0; background: none; width: 32px; height: 32px; border-radius: 8px;
+  font-size: 17px; cursor: pointer; flex-shrink: 0;
+}
+.icon-btn:hover { background: #2a2f3a; }
+.icon-btn:focus-visible, .tab-close:focus-visible { outline: 2px solid var(--accent); }
+#new-tab { margin-bottom: 2px; }
+
+.toolbar { display: flex; align-items: center; gap: 4px; padding: 6px 8px; background: var(--tab-active); }
+.omnibox {
+  flex: 1; display: flex; align-items: center; gap: 10px; margin-left: 4px;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 0 14px;
+}
+.omnibox:focus-within { border-color: var(--accent); }
+.omnibox input {
+  flex: 1; border: 0; outline: 0; background: none; color: var(--text);
+  font-size: 14px; padding: 8px 0;
+}
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+.status-dot.ok { background: var(--ok); }
+.status-dot.bad { background: var(--bad); }
+
+.progress {
+  position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--accent);
+  opacity: 0; transition: width .4s ease, opacity .3s ease;
+}
+.progress.loading { width: 70%; opacity: 1; transition: width 8s cubic-bezier(.1,.7,.3,1), opacity .1s; }
+.progress.done { width: 100%; opacity: 0; transition: width .2s ease, opacity .4s ease .2s; }
+
+.viewport { flex: 1; position: relative; }
+.viewport iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff;
+  visibility: hidden;
+}
+.viewport iframe.active { visibility: visible; }
+
+.start { position: absolute; inset: 0; display: grid; place-items: center; overflow: auto; }
+.start[hidden] { display: none; }
+.start-inner { width: min(620px, 92vw); text-align: center; padding: 24px 0 64px; }
+.logo { font-size: 52px; font-weight: 700; letter-spacing: -1.5px; margin: 0 0 28px; }
+.logo span { color: var(--accent); }
+.start-search input {
+  width: 100%; font-size: 17px; padding: 15px 22px; border-radius: 999px; outline: 0;
+  border: 1px solid var(--border); background: var(--chrome); color: var(--text);
+}
+.start-search input:focus { border-color: var(--accent); }
+.quick-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+.quick-link {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; width: 92px;
+  padding: 14px 6px; border-radius: 12px; border: 0; background: none; cursor: pointer; font-size: 12px;
+  color: var(--muted);
+}
+.quick-link:hover { background: var(--chrome); color: var(--text); }
+.quick-link .ql-icon {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--tab-active); font-weight: 700; font-size: 18px; color: var(--accent);
+}
+.start-status { margin-top: 34px; font-size: 13px; color: var(--muted); }
+.start-status.bad { color: var(--bad); }

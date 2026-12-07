@@ -1,0 +1,24 @@
+{
+  "name": "proxy-lab",
+  "version": "1.0.0",
+  "description": "A self-hosted web proxy built on Scramjet + Wisp",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "@mercuryworkshop/epoxy-transport": "^3.0.2",
+    "@mercuryworkshop/proxy-transports": "^1.0.2",
+    "@mercuryworkshop/scramjet": "2.1.0",
+    "@mercuryworkshop/scramjet-controller": "0.1.0",
+    "@mercuryworkshop/wisp-js": "^0.5.4",
+    "fastify": "^5.12.8"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

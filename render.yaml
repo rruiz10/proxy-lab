@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: proxy-lab
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ACCESS_PASSWORD
+        sync: false # Render asks you to type this in when you deploy
